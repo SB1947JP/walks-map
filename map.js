@@ -241,7 +241,23 @@ function updatePanel() {
 
   alternateShades();
   updatePanel();
-  const all = L.featureGroup(Object.values(groups));
-  if (all.getBounds().isValid()) map.fitBounds(all.getBounds(), { padding: [20, 20] });
+  fitAll();
 })();
+
+// Show every route. When embedded in a page, the frame can still be settling its size when
+// the map starts, so redraw and re-centre whenever the size changes, until the visitor moves the map.
+function fitAll() {
+  const all = L.featureGroup(Object.values(groups));
+  if (all.getBounds().isValid()) map.fitBounds(all.getBounds(), { padding: [20, 20], animate: false });
+}
+let visitorMoved = false;
+["mousedown", "touchstart", "wheel", "keydown"].forEach(ev => map.getContainer().addEventListener(ev, () => { visitorMoved = true; }, { passive: true }));
+if (window.ResizeObserver) {
+  new ResizeObserver(() => {
+    const el = map.getContainer();
+    if (!el.clientWidth || !el.clientHeight) return;
+    map.invalidateSize({ animate: false });
+    if (!visitorMoved) fitAll();
+  }).observe(map.getContainer());
+}
 })();
