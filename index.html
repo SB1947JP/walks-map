@@ -82,7 +82,19 @@ try { savedStyle = localStorage.getItem("walks-map-style-v2"); } catch (e) {}
 (baseMaps[savedStyle] || baseMaps["Simple"]).addTo(map);
 map.on("baselayerchange", e => { try { localStorage.setItem("walks-map-style-v2", e.name); } catch (err) {} });
 
-L.control.layers(baseMaps, null, { position: "topright" }).addTo(map);
+// Railways and stations as a see-through layer that works on top of any map style.
+const overlays = {
+  "Railways & stations": L.tileLayer("https://{s}.tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png", {
+    maxZoom: 19, subdomains: "abc", opacity: 0.8,
+    attribution: 'Railways &copy; <a href="https://www.openrailwaymap.org/">OpenRailwayMap</a> (CC-BY-SA)'
+  })
+};
+let railOn = false;
+try { railOn = localStorage.getItem("walks-map-rail") === "1"; } catch (e) {}
+if (railOn) overlays["Railways & stations"].addTo(map);
+map.on("overlayadd overlayremove", e => { try { localStorage.setItem("walks-map-rail", e.type === "overlayadd" ? "1" : "0"); } catch (err) {} });
+
+L.control.layers(baseMaps, overlays, { position: "topright" }).addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
 
 const groups = { walk: L.featureGroup().addTo(map), hike: L.featureGroup().addTo(map) };
