@@ -1,0 +1,245 @@
+// Shared map code for every map in this repo. Each map page sets window.MAP_CONFIG first:
+//   title     – heading in the corner box
+//   metaFile  – the JSON file with names, links and colours (next to the page)
+//   kinds     – route types, each { id, label, colour, shades?: { light, dark } }
+//   default   – the kind used when neither the JSON nor the GPX file says
+// Data paths are relative to the page, so each map keeps its own gpx/ folder and JSON file.
+(function () {
+const CFG = window.MAP_CONFIG;
+const KINDS = Object.fromEntries(CFG.kinds.map(k => [k.id, k]));
+const loaded = [];
+
+// Default view (Chubu) until routes are loaded.
+const map = L.map("map", { zoomControl: true }).setView([35.4, 137.3], 8);
+
+const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const GSI_ATTR = '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>';
+const gsi = (name, ext, maxZoom) => L.tileLayer(`https://cyberjapandata.gsi.go.jp/xyz/${name}/{z}/{x}/{y}.${ext}`, { maxZoom, attribution: GSI_ATTR });
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+const ESRI_ATTR = 'Tiles &copy; <a href="https://www.esri.com">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
+
+const baseMaps = {
+  // Pale grey with light labels: the clearest background for the routes.
+  "Simple": L.layerGroup([
+    L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: ESRI_ATTR }),
+    L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 })
+  ]),
+  "Street": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: OSM_ATTR }),
+  "Topographic": L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+    maxZoom: 17,
+    attribution: 'Map data ' + OSM_ATTR + ', SRTM | Style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+  }),
+  "GSI 地理院 Standard": gsi("std", "png", 18),
+  "GSI 地理院 Pale": gsi("pale", "png", 18),
+  "GSI 地理院 Aerial photo": gsi("seamlessphoto", "jpg", 18)
+};
+
+// Remember each visitor's choices (falls back quietly if storage is blocked).
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+(baseMaps[store.get("walks-map-style-v2")] || baseMaps["Simple"]).addTo(map);
+map.on("baselayerchange", e => store.set("walks-map-style-v2", e.name));
+
+// Railways and stations as a see-through layer that works on top of any map style.
+const overlays = {
+  "Railways & stations": L.tileLayer("https://{s}.tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png", {
+    maxZoom: 19, subdomains: "abc", opacity: 0.7, className: "rail-tiles",
+    attribution: 'Railways &copy; <a href="https://www.openrailwaymap.org/">OpenRailwayMap</a> (CC-BY-SA)'
+  })
+};
+if (store.get("walks-map-rail") === "1") overlays["Railways & stations"].addTo(map);
+map.on("overlayadd overlayremove", e => store.set("walks-map-rail", e.type === "overlayadd" ? "1" : "0"));
+
+L.control.layers(baseMaps, overlays, { position: "topright" }).addTo(map);
+L.control.scale({ imperial: false }).addTo(map);
+
+// Corner box: title, a tick box per kind, totals.
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const panel = document.createElement("div");
+panel.className = "panel";
+panel.innerHTML = `<h1>${esc(CFG.title)}</h1>` + CFG.kinds.map(k => {
+  const bg = k.shades ? `linear-gradient(90deg,${k.shades.dark} 50%,${k.shades.light} 50%)` : k.colour;
+  return `<label><input type="checkbox" data-kind="${k.id}" checked><span class="swatch" style="background:${bg}"></span>${esc(k.label)} <span data-count="${k.id}"></span></label>`;
+}).join("") + `<div class="totals" id="totals"></div><div class="msg" id="msg"></div>`;
+document.body.appendChild(panel);
+
+const groups = {}, stats = {};
+for (const k of CFG.kinds) { groups[k.id] = L.featureGroup().addTo(map); stats[k.id] = { n: 0, km: 0 }; }
+panel.querySelectorAll("[data-kind]").forEach(cb => cb.addEventListener("change", () => {
+  const g = groups[cb.dataset.kind];
+  cb.checked ? g.addTo(map) : map.removeLayer(g);
+}));
+
+async function getJSON(url, fallback) {
+  try {
+    const r = await fetch(url, { cache: "no-cache" });
+    if (!r.ok) return fallback;
+    return await r.json();
+  } catch (e) { return fallback; }
+}
+
+function kindFrom(...texts) {
+  const t = texts.filter(Boolean).join(" ").toLowerCase();
+  for (const k of CFG.kinds) if (t.split(/\s+/).includes(k.id)) return k.id;
+  if (/hik/.test(t) && KINDS.hike) return "hike";
+  if (/walk/.test(t) && KINDS.walk) return "walk";
+  if (/(ride|cycl|bik)/.test(t) && KINDS.ride) return "ride";
+  return "";
+}
+
+// Read one GPX file: tracks (and routes) into lines, plus any metadata in the file.
+function parseGPX(text) {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  const first = (el, tag) => el && el.getElementsByTagName(tag)[0];
+  const txt = (el, tag) => { const n = first(el, tag); return n ? n.textContent.trim() : ""; };
+  const meta = first(doc, "metadata");
+  const trk = first(doc, "trk") || first(doc, "rte");
+
+  const segments = [];
+  const collect = nodes => Array.from(nodes).map(p => {
+    const e = first(p, "ele");
+    return { lat: +p.getAttribute("lat"), lon: +p.getAttribute("lon"), ele: e ? +e.textContent : null, time: txt(p, "time") };
+  }).filter(p => isFinite(p.lat) && isFinite(p.lon));
+  for (const seg of doc.getElementsByTagName("trkseg")) segments.push(collect(seg.getElementsByTagName("trkpt")));
+  for (const rte of doc.getElementsByTagName("rte")) segments.push(collect(rte.getElementsByTagName("rtept")));
+
+  const link = first(meta, "link") || first(trk, "link");
+  const firstTime = segments.flat().find(p => p.time)?.time || txt(meta, "time");
+  return {
+    segments: segments.filter(s => s.length > 1),
+    title: txt(meta, "name") || txt(trk, "name"),
+    description: txt(meta, "desc") || txt(trk, "desc"),
+    url: link ? link.getAttribute("href") : "",
+    date: firstTime ? firstTime.slice(0, 10) : "",
+    type: kindFrom(txt(trk, "type"), txt(meta, "keywords"))
+  };
+}
+
+function distanceKm(seg) {
+  let m = 0;
+  for (let i = 1; i < seg.length; i++) m += L.latLng(seg[i - 1].lat, seg[i - 1].lon).distanceTo(L.latLng(seg[i].lat, seg[i].lon));
+  return m / 1000;
+}
+
+// Elevation gain, ignoring small GPS wobbles (counts climbs only once they pass 5 m).
+function gainM(seg) {
+  const e = seg.map(p => p.ele).filter(v => v !== null && isFinite(v));
+  if (e.length < 2) return null;
+  let gain = 0, base = e[0];
+  for (const v of e) {
+    if (v - base >= 5) { gain += v - base; base = v; }
+    else if (v < base) base = v;
+  }
+  return Math.round(gain);
+}
+
+function popupHTML(w) {
+  const bits = [KINDS[w.type].label.replace(/s$/, "")];
+  if (w.region) bits.push(w.region);
+  if (w.date) bits.push(w.date);
+  if (w.km) bits.push(w.km.toFixed(1) + " km");
+  if (w.gain) bits.push("↑ " + w.gain + " m");
+  return `<div class="pop">
+    <h2>${esc(w.title)}</h2>
+    <div class="meta">${esc(bits.join(" · "))}</div>
+    ${w.description ? `<p>${esc(w.description)}</p>` : ""}
+    ${w.url ? `<p><a href="${esc(w.url)}" target="_blank" rel="noopener">Read the post →</a></p>` : ""}
+  </div>`;
+}
+
+const resolveKind = (...c) => { for (const x of c) { const k = String(x || "").toLowerCase(); if (KINDS[k]) return k; } return CFG.default; };
+
+async function loadTrack(file, extra) {
+  const r = await fetch("gpx/" + encodeURIComponent(file));
+  if (!r.ok) throw new Error(file + ": " + r.status);
+  const g = parseGPX(await r.text());
+  if (!g.segments.length) throw new Error(file + ": no track points");
+
+  const w = {
+    title: extra.title || g.title || file.replace(/\.gpx$/i, ""),
+    description: extra.description ?? g.description,
+    url: extra.url ?? g.url,
+    date: extra.date || g.date,
+    region: extra.region,
+    type: resolveKind(extra.type, g.type),
+    km: g.segments.reduce((a, s) => a + distanceKm(s), 0),
+    gain: (() => { const v = g.segments.map(gainM).filter(x => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) : null; })()
+  };
+
+  const colour = extra.colour || KINDS[w.type].colour;
+  const coords = g.segments.map(s => s.map(p => [p.lat, p.lon]));
+  const line = L.polyline(coords, { color: colour, weight: 4, opacity: 0.85 });
+  // Wider invisible line underneath so routes are easy to tap on a phone.
+  const hit = L.polyline(coords, { color: colour, weight: 16, opacity: 0 });
+  const layer = L.featureGroup([hit, line]).bindPopup(popupHTML(w));
+  layer.on("mouseover", () => line.setStyle({ weight: 7, opacity: 1 }));
+  layer.on("mouseout", () => line.setStyle({ weight: 4, opacity: 0.85 }));
+  layer.addTo(groups[w.type]);
+
+  const ends = g.segments.flatMap(s => [s[0], s[s.length - 1]]).map(p => L.latLng(p.lat, p.lon));
+  loaded.push({ w, line, extra, ends });
+  stats[w.type].n++;
+  stats[w.type].km += w.km;
+}
+
+// A route with no GPX file yet: a pin at its lat/lon.
+function addPin(key, extra) {
+  const w = { title: extra.title || key, description: extra.description, url: extra.url, date: extra.date, region: extra.region, type: resolveKind(extra.type) };
+  const colour = extra.colour || KINDS[w.type].colour;
+  L.circleMarker([extra.lat, extra.lon], { radius: 7, color: "#fff", weight: 2, fillColor: colour, fillOpacity: 0.95 })
+    .bindPopup(popupHTML(w))
+    .addTo(groups[w.type]);
+  stats[w.type].n++;
+}
+
+// Kinds with two shades alternate: an explicit "colour" or "shade" wins; otherwise a route
+// takes the shade its touching neighbours use least, so joined-up sections alternate.
+function alternateShades() {
+  for (const k of CFG.kinds.filter(k => k.shades)) {
+    const items = loaded.filter(x => x.w.type === k.id);
+    for (const x of items) {
+      if (x.extra.colour) x.colour = x.extra.colour;
+      else if (k.shades[x.extra.shade]) { x.shade = x.extra.shade; x.colour = k.shades[x.shade]; }
+    }
+    const touching = (a, b) => a.ends.some(p => b.ends.some(q => p.distanceTo(q) < 1000));
+    const auto = items.filter(x => !x.colour).sort((a, b) => (a.w.date || "").localeCompare(b.w.date || "") || a.w.title.localeCompare(b.w.title));
+    let toggle = "dark";
+    for (const x of auto) {
+      const near = items.filter(y => y !== x && y.shade && touching(x, y));
+      const lights = near.filter(y => y.shade === "light").length;
+      const darks = near.length - lights;
+      if (near.length) x.shade = lights < darks ? "light" : (darks < lights ? "dark" : (near[near.length - 1].shade === "light" ? "dark" : "light"));
+      else { x.shade = toggle; toggle = toggle === "dark" ? "light" : "dark"; }
+      x.colour = k.shades[x.shade];
+    }
+    for (const x of items) x.line.setStyle({ color: x.colour });
+  }
+}
+
+function updatePanel() {
+  for (const k of CFG.kinds) panel.querySelector(`[data-count="${k.id}"]`).textContent = stats[k.id].n ? `(${stats[k.id].n})` : "";
+  const km = Object.values(stats).reduce((a, s) => a + s.km, 0);
+  document.getElementById("totals").textContent = km ? `${Math.round(km).toLocaleString()} km in total` : "";
+}
+
+(async function init() {
+  const files = (await getJSON("gpx/index.json", null)) || [];
+  const extras = await getJSON(CFG.metaFile, {});
+  const msg = document.getElementById("msg");
+  const pins = Object.entries(extras).filter(([k, v]) => !files.includes(k) && isFinite(v.lat) && isFinite(v.lon));
+  if (!files.length && !pins.length) { msg.textContent = "No routes added yet."; return; }
+
+  const results = await Promise.allSettled(files.map(f => loadTrack(f, extras[f] || {})));
+  const failed = results.filter(r => r.status === "rejected");
+  failed.forEach(r => console.warn(r.reason));
+  if (failed.length) msg.textContent = `${failed.length} file(s) couldn't be read.`;
+  for (const [k, v] of pins) addPin(k, v);
+
+  alternateShades();
+  updatePanel();
+  const all = L.featureGroup(Object.values(groups));
+  if (all.getBounds().isValid()) map.fitBounds(all.getBounds(), { padding: [20, 20] });
+})();
+})();

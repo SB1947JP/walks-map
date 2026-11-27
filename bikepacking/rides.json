@@ -1,0 +1,130 @@
+{
+  "kanazawa-noto": {
+    "title": "Kanazawa – Noto Peninsula",
+    "region": "Ishikawa",
+    "date": "2016-08-30",
+    "url": "https://seanbreslin.jp/2016/08/30/2016830noto2016/",
+    "lat": 37.317752,
+    "lon": 136.95282
+  },
+  "kii-nagashima-kumano": {
+    "title": "Kii Nagashima to Kumano",
+    "region": "Mie / Wakayama",
+    "date": "2016-09-19",
+    "url": "https://seanbreslin.jp/2016/09/19/kii-nagashima-to-kumano-bike-packing/",
+    "lat": 33.99575,
+    "lon": 136.186523
+  },
+  "nagoya-nara-tsu": {
+    "title": "Nagoya – Nara – Tsu",
+    "region": "Kansai loop",
+    "date": "2017-01-31",
+    "url": "https://seanbreslin.jp/2017/01/31/2017130nagoya-nara-tsu/",
+    "lat": 34.737098,
+    "lon": 136.09314
+  },
+  "kasugai-gero-matsumoto": {
+    "title": "Kasugai – Gero – Matsumoto",
+    "region": "Gifu / Nagano",
+    "date": "2016-08-31",
+    "url": "https://seanbreslin.jp/2016/08/31/ontake-matsumoto/",
+    "lat": 35.801665,
+    "lon": 137.243271
+  },
+  "nomugi-norikura": {
+    "title": "Nomugi Pass & Mt. Norikura",
+    "region": "Northern Alps",
+    "date": "2016-08-31",
+    "url": "https://seanbreslin.jp/2016/08/31/nomugi-norikura2016/",
+    "lat": 36.127061,
+    "lon": 137.658348
+  },
+  "lake-biwa-kyoto": {
+    "title": "Lake Biwa & Kyoto",
+    "region": "Shiga / Kyoto",
+    "date": "2016-09-05",
+    "url": "https://seanbreslin.jp/2016/09/05/201695lake-biwa-kyoto/",
+    "lat": 35.289348,
+    "lon": 136.104126
+  },
+  "fuji-five-lakes": {
+    "title": "Mt. Fuji & the Five Lakes",
+    "region": "Yamanashi",
+    "date": "2016-09-10",
+    "url": "https://seanbreslin.jp/2016/09/10/201699mt-fuji-five-lakes/",
+    "lat": 35.51602,
+    "lon": 138.763504
+  },
+  "mizunami-tatsuno-akiba": {
+    "title": "Mizunami – Tatsuno – Akiba Highway",
+    "region": "Gifu / Nagano",
+    "date": "2016-09-30",
+    "url": "https://seanbreslin.jp/2016/09/30/2016929mizunami-tatsuno-akiba/",
+    "lat": 35.561278,
+    "lon": 137.861938
+  },
+  "ena-kasugai": {
+    "title": "Ena – Kasugai (avoiding Route 19)",
+    "region": "Gifu",
+    "date": "2016-10-18",
+    "url": "https://seanbreslin.jp/2016/10/18/2016109ena-kasugai/",
+    "lat": 35.451301,
+    "lon": 137.413731
+  },
+  "matsumoto-hafudake-kusatsu": {
+    "title": "Matsumoto – Hafudake – Kusatsu",
+    "region": "Nagano / Gunma",
+    "date": "2016-10-25",
+    "url": "https://seanbreslin.jp/2016/10/25/20161019matsumoto-hafudake-kusatsu/",
+    "lat": 36.583555,
+    "lon": 138.276672
+  },
+  "kii-nagashima-shima": {
+    "title": "Kii Nagashima to Shima",
+    "region": "Mie",
+    "date": "2016-11-29",
+    "url": "https://seanbreslin.jp/2016/11/29/20161129kii-nagashima-to-shima/",
+    "lat": 34.302039,
+    "lon": 136.647949
+  },
+  "shimanami-kaido": {
+    "title": "Shimanami Kaido",
+    "region": "Seto Inland Sea",
+    "date": "2017-04-27",
+    "url": "https://seanbreslin.jp/2017/04/27/2017428shimanami-kaido/",
+    "lat": 34.399261,
+    "lon": 133.205109
+  },
+  "urugi-fujimi-shiojiri": {
+    "title": "Urugi – Fujimi Panorama – Shiojiri",
+    "region": "Southern Nagano",
+    "date": "2017-09-17",
+    "url": "https://seanbreslin.jp/2017/09/17/2017917urugi-fujimi-shiojiri/",
+    "lat": 35.273635,
+    "lon": 137.711413
+  },
+  "gokayama-yatsuo-nakatsugawa": {
+    "title": "Gokayama – Yatsuo – Nakatsugawa",
+    "region": "Toyama / Gifu",
+    "date": "2018-04-23",
+    "url": "https://seanbreslin.jp/2018/04/23/bikepacking-japan-gokayama-takayama-nakatsugawa/",
+    "lat": 36.369881,
+    "lon": 136.869392
+  },
+  "kasugai-kadohara-meiho": {
+    "title": "Kasugai – Kadohara – Meiho Onsen",
+    "region": "Gifu",
+    "date": "2018-09-25",
+    "url": "https://seanbreslin.jp/2018/09/25/bikepacking-japan-kasugai-gujo/",
+    "lat": 35.995305,
+    "lon": 136.647021
+  },
+  "agematsu-ontake": {
+    "title": "Agematsu & Mt. Ontake",
+    "region": "Kiso Valley",
+    "date": "2017-10-16",
+    "url": "https://seanbreslin.jp/2017/10/16/bike-packing-japan-mt-ontake/",
+    "lat": 35.909896,
+    "lon": 137.571655
+  }
+}

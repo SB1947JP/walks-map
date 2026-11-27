@@ -1,0 +1,28 @@
+html, body { height: 100%; margin: 0; }
+body { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif; color: #222; }
+#map { position: absolute; inset: 0; }
+.panel {
+  position: absolute; z-index: 1000; left: 10px; bottom: 24px;
+  background: rgba(255,255,255,.95); border-radius: 8px; padding: 10px 12px;
+  box-shadow: 0 1px 5px rgba(0,0,0,.3); max-width: 240px;
+}
+.panel h1 { font-size: 15px; margin: 0 0 6px; }
+.panel label { display: flex; align-items: center; gap: 6px; cursor: pointer; margin: 3px 0; }
+.swatch { display: inline-block; width: 18px; height: 4px; border-radius: 2px; }
+.panel .totals { margin-top: 6px; color: #666; font-size: 12px; }
+.panel .msg { margin-top: 6px; color: #a33; font-size: 12px; }
+/* Show the style switcher as a labelled button instead of a bare icon. */
+.leaflet-control-layers-toggle {
+  width: auto !important; height: auto !important; background: #fff !important;
+  padding: 6px 10px; font-size: 13px; font-weight: 600; color: #222; text-decoration: none; line-height: 1.2;
+}
+.leaflet-control-layers-toggle::after { content: "Map style ▾"; }
+.leaflet-control-layers-expanded { padding: 8px 10px; font-size: 13px; }
+.leaflet-control-layers-base label { margin: 3px 0; }
+/* Railways in grey so only the routes are in colour. */
+.rail-tiles { filter: grayscale(1) brightness(0.55); }
+.leaflet-popup-content { margin: 10px 12px; }
+.pop h2 { font-size: 15px; margin: 0 0 4px; }
+.pop .meta { color: #666; font-size: 12px; margin-bottom: 4px; }
+.pop p { margin: 4px 0; }
+.pop a { font-weight: 600; }

@@ -23,12 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: List GPX files
+      - name: List GPX files for each map
         run: |
-          cd gpx
-          find . -maxdepth 1 -iname '*.gpx' -printf '%f\n' | sort \
-            | jq -R -s 'split("\n") | map(select(length > 0))' > index.json
-          echo "Routes found: $(jq length index.json)"
+          for d in gpx bikepacking/gpx; do
+            mkdir -p "$d"
+            find "$d" -maxdepth 1 -iname '*.gpx' -printf '%f\n' | sort \
+              | jq -R -s 'split("\n") | map(select(length > 0))' > "$d/index.json"
+            echo "$d: $(jq length "$d/index.json") GPX files"
+          done
 
       - uses: actions/configure-pages@v5
 
