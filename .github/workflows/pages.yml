@@ -1,0 +1,40 @@
+name: Publish map
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: List GPX files
+        run: |
+          cd gpx
+          find . -maxdepth 1 -iname '*.gpx' -printf '%f\n' | sort \
+            | jq -R -s 'split("\n") | map(select(length > 0))' > index.json
+          echo "Routes found: $(jq length index.json)"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
