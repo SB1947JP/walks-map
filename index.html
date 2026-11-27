@@ -58,7 +58,14 @@ const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenS
 const GSI_ATTR = '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>';
 const gsi = (name, ext, maxZoom) => L.tileLayer(`https://cyberjapandata.gsi.go.jp/xyz/${name}/{z}/{x}/{y}.${ext}`, { maxZoom, attribution: GSI_ATTR });
 
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+const ESRI_ATTR = 'Tiles &copy; <a href="https://www.esri.com">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
 const baseMaps = {
+  // Pale grey with light labels: the clearest background for the routes.
+  "Simple": L.layerGroup([
+    L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: ESRI_ATTR }),
+    L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 })
+  ]),
   "Street": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: OSM_ATTR }),
   "Topographic": L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
     maxZoom: 17,
@@ -71,9 +78,9 @@ const baseMaps = {
 
 // Remember the last style each visitor picked (falls back quietly if storage is blocked).
 let savedStyle = null;
-try { savedStyle = localStorage.getItem("walks-map-style"); } catch (e) {}
-(baseMaps[savedStyle] || baseMaps["Street"]).addTo(map);
-map.on("baselayerchange", e => { try { localStorage.setItem("walks-map-style", e.name); } catch (err) {} });
+try { savedStyle = localStorage.getItem("walks-map-style-v2"); } catch (e) {}
+(baseMaps[savedStyle] || baseMaps["Simple"]).addTo(map);
+map.on("baselayerchange", e => { try { localStorage.setItem("walks-map-style-v2", e.name); } catch (err) {} });
 
 L.control.layers(baseMaps, null, { position: "topright" }).addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
