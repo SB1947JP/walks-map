@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="MapHub import" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Himakajima</name>
+    <desc>A Walk Around Himakajima</desc>
+    <link href="https://seanbreslin.jp/2022/10/10/himakajima-2/"><text>Blog post</text></link>
+  </metadata>
+  <trk>
+    <name>Himakajima</name>
+    <type>walk</type>
+    <trkseg>
+      <trkpt lat="34.70418" lon="137.010374"/>
+      <trkpt lat="34.705632" lon="137.010913"/>
+      <trkpt lat="34.706833" lon="137.012184"/>
+      <trkpt lat="34.707147" lon="137.011848"/>
+      <trkpt lat="34.707654" lon="137.010344"/>
+      <trkpt lat="34.708106" lon="137.009457"/>
+      <trkpt lat="34.707961" lon="137.00634"/>
+      <trkpt lat="34.706647" lon="137.00619"/>
+      <trkpt lat="34.706329" lon="137.003991"/>
+      <trkpt lat="34.705147" lon="137.00242"/>
+      <trkpt lat="34.705173" lon="137.001102"/>
+      <trkpt lat="34.704766" lon="136.997883"/>
+      <trkpt lat="34.703983" lon="136.998971"/>
+      <trkpt lat="34.703922" lon="136.99964"/>
+      <trkpt lat="34.703536" lon="136.999769"/>
+      <trkpt lat="34.703692" lon="137.00068"/>
+      <trkpt lat="34.702138" lon="137.000556"/>
+      <trkpt lat="34.704177" lon="137.010366"/>
+    </trkseg>
+  </trk>
+</gpx>

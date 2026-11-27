@@ -1,2 +1,201 @@
 {
+  "nakasendo-kiso-ji-niekawa-to-yabuhara.gpx": {
+    "title": "Nakasendō/Kiso-ji:Niekawa to Yabuhara",
+    "type": "walk",
+    "description": "Walking from Niekawa to Yabuhara.",
+    "url": "https://seanbreslin.jp/2021/03/08/walking-the-nakasendo-kiso-ji-niekawa-to-yabuhara/"
+  },
+  "nakasendo-kiso-ji-yabuhara-to-kiso-fukushima.gpx": {
+    "title": "Nakasendō/Kiso-ji: Yabuhara to Kiso Fukushima",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2021/04/13/nakasendo-kiso-ji-yabuhara-to-kiso-fukushima/"
+  },
+  "nakasendo-kiso-ji-agematsu-to-okuwa.gpx": {
+    "title": "Nakasendō/Kiso-ji: Agematsu to Okuwa",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2021/06/02/nakasendo-kiso-ji-agematsu-to-suhara/"
+  },
+  "nakasendo-kiso-ji-suhara-to-nagiso.gpx": {
+    "title": "Nakasendō/Kiso-ji: Suhara to Nagiso",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2021/10/19/nakasendo-kiso-ji-walking-suhara-to-nagiso/"
+  },
+  "mt-hijiri.gpx": {
+    "title": "Mt. Hijiri",
+    "type": "hike",
+    "description": "Hiking in the Minami Alps",
+    "url": "https://seanbreslin.jp/2021/08/29/hiking-mt-hijiri-in-the-minami-alps/"
+  },
+  "mt-shiomi.gpx": {
+    "title": "Mt.Shiomi",
+    "type": "hike",
+    "description": "Hiking in the Minami Alps",
+    "url": "https://seanbreslin.jp/2021/08/27/hiking-mt-shiomi/"
+  },
+  "ashihama-hike.gpx": {
+    "title": "Ashihama Hike",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2021/05/06/ashihama-abandoned-nuclear-power-plant/"
+  },
+  "mt-tsubonegacho-mt-hoppo.gpx": {
+    "title": "Mt. Tsubonegachō – Mt Hoppō",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2020/11/01/hiking-mie-coast-mt-tsubonegacho-mt-hoppo/"
+  },
+  "ise-ji-takihara-to-kii-nagashima.gpx": {
+    "title": "Ise-ji:Takihara to Kii Nagashima",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2020/10/17/walking-the-ise-ji-trail/"
+  },
+  "kumano-kodo-magose-pass.gpx": {
+    "title": "Kumano Kodo: Magose Pass",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2020/01/19/hiking-kumano-kodo-and-owase-hiking-trail・熊野古道-2/"
+  },
+  "mt-kisokomagatake-a-course.gpx": {
+    "title": "Mt. Kisokomagatake - A Course",
+    "type": "hike",
+    "description": "Hiking in the Chuo Alps",
+    "url": "https://seanbreslin.jp/2019/10/01/agematsu-kisokomagatake-hike/"
+  },
+  "mt-nagiso.gpx": {
+    "title": "Mt. Nagiso",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2019/11/05/hiking-nagisodake/"
+  },
+  "mt-ontake.gpx": {
+    "title": "Mt. Ontake",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2019/10/06/mt-ontake-hike-new-goals/"
+  },
+  "tokaido-kameyama-to-seki.gpx": {
+    "title": "Tōkaidō: Kameyama to Seki",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2021/02/21/tokaido-walking-kameyama-to-seki/"
+  },
+  "tokaido-arimatsu-to-atsuta-shrine.gpx": {
+    "title": "Tōkaidō: Arimatsu to Atsuta Shrine",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2021/02/04/tokaido-walking-arimatsu-to-atsuta-shrine/"
+  },
+  "tokaido-kuwana.gpx": {
+    "title": "Tōkaidō: Kuwana",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2021/02/12/tokaido-walking-in-kuwana/"
+  },
+  "mt-eboshidake.gpx": {
+    "title": "Mt Eboshidake",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2020/06/07/hiking-eboshigadake/"
+  },
+  "mt-gozaisho.gpx": {
+    "title": "Mt. Gozaisho",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2019/10/24/hiking-mt-gozaisho/"
+  },
+  "joukoji-mirokuyama.gpx": {
+    "title": "Joukoji - Mirokuyama",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2020/10/06/hiking-jokoji-dojusan/"
+  },
+  "mt-minami-komagatake.gpx": {
+    "title": "Mt. Minami Komagatake",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2020/06/21/hiking-minami-komagatake/"
+  },
+  "mt-kasagi.gpx": {
+    "title": "Mt. Kasagi",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2020/05/25/hiking-mt-kasagi/"
+  },
+  "mt-shakagadake.gpx": {
+    "title": "Mt. Shakagadake",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2020/03/24/hiking-shakagadake/"
+  },
+  "nakasendo-kiso-ji-nagiso-to-nakatsugawa.gpx": {
+    "title": "Nakasendō/Kiso-ji: Nagiso to Nakatsugawa",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2021/11/29/nakasendo-kiso-ji-nagiso-to-nakatsugawa/"
+  },
+  "nakasendo-nakatsugawa-to-takenami.gpx": {
+    "title": "Nakasendo -Nakatsugawa to Takenami",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2021/12/24/nakasendo-walking-nakatsugawa-to-takenami/"
+  },
+  "tokaido-toyohashi-to-meiden-nagasawa.gpx": {
+    "title": "Tokaido - Toyohashi to Meiden Nagasawa",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2022/03/15/tokaido-walking-west-from-toyohashi/"
+  },
+  "nakasendo-takenami-mitake.gpx": {
+    "title": "Nakasendo - Takenami - Mitake",
+    "type": "walk",
+    "description": "Walking the Nakasendo. Takenami to Mitake.",
+    "url": "https://seanbreslin.jp/2022/05/13/nakasendo-walking-takenami-to-mitake/"
+  },
+  "ryugadake.gpx": {
+    "title": "Ryugadake",
+    "type": "hike",
+    "description": "Hiking Ryugadake. We need to return to complete this.",
+    "url": "https://seanbreslin.jp/2022/04/26/hiking-ryugadake/"
+  },
+  "hououza.gpx": {
+    "title": "Hououza. 地蔵岳（鳳凰山）・観音岳（鳳凰山）・薬師岳（鳳凰山）",
+    "type": "hike",
+    "description": "Hiking Houzan in the Minami Alps",
+    "url": "https://seanbreslin.jp/2022/09/20/hiking-mt-hououzan/"
+  },
+  "eboshidake-nenjodake.gpx": {
+    "title": "Eboshidake & Nenjodake. 烏帽子岳・池ノ平山・念丈岳",
+    "type": "hike",
+    "url": "https://seanbreslin.jp/2022/08/20/hiking-eboshidake-and-nenjodake/"
+  },
+  "utozaka-nihonrain-imawatari.gpx": {
+    "title": "Utozaka - Nihonrain-Imawatari",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2023/02/14/walking-the-nakasendo-utozaka-to-nihonrain-imawatari/"
+  },
+  "nihonrain-imawatari-unuma.gpx": {
+    "title": "Nihonrain Imawatari - Unuma",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2023/03/10/nakasendo-nihonrain-imawatari-to-unuma/"
+  },
+  "kiso-uwa-kaido-full-route.gpx": {
+    "title": "Kiso/Uwa Kaido Full Route",
+    "type": "walk",
+    "description": "Walking one of the routes connecting the Nakasendo and Tokaido. Blog post coming sometime in 2025."
+  },
+  "meiden-nagasawa-to-okazaki.gpx": {
+    "title": "Meiden Nagasawa to Okazaki",
+    "type": "walk",
+    "description": "Posty coming soonish."
+  },
+  "nakasendo-kiso-ji-shiojiri-station-to-niekawa.gpx": {
+    "title": "Nakasendō/Kiso-ji:Shiojiri Station to Niekawa",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2020/12/17/walking-the-kiso-ji/"
+  },
+  "nakasendo-kiso-ji-kiso-fukushima-to-agematsu.gpx": {
+    "title": "Nakasendō/Kiso-ji: Kiso Fukushima to Agematsu",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2020/11/27/nakasendo-kiso-fukushima-to-agematsu/"
+  },
+  "himakajima.gpx": {
+    "title": "Himakajima",
+    "type": "walk",
+    "description": "A Walk Around Himakajima",
+    "url": "https://seanbreslin.jp/2022/10/10/himakajima-2/"
+  },
+  "horikawa-walk.gpx": {
+    "title": "Horikawa Walk",
+    "type": "walk",
+    "description": "Walking the Horikawa from Nagoya Port to Shōnai River.",
+    "url": "https://seanbreslin.jp/2025/12/29/walking-the-horikawa-through-nagoya-ocean-to-source/"
+  },
+  "nakasendo-unuma-to-gifu.gpx": {
+    "title": "Nakasendo: Unuma to Gifu",
+    "type": "walk",
+    "url": "https://seanbreslin.jp/2026/05/03/cheating-on-pachinko-road/"
+  }
 }
