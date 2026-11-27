@@ -18,9 +18,11 @@ const gsi = (name, ext, maxZoom) => L.tileLayer(`https://cyberjapandata.gsi.go.j
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
 const ESRI_ATTR = 'Tiles &copy; <a href="https://www.esri.com">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
 
+const OFM_ATTR = '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank">OpenMapTiles</a> Data from ' + OSM_ATTR;
 const baseMaps = {
-  // Pale grey with light labels: the clearest background for the routes.
-  "Simple": L.layerGroup([
+  // Pale and quiet, drawn live in the browser so place names stay sharp on any screen.
+  "Simple": L.maplibreGL({ style: "https://tiles.openfreemap.org/styles/positron", attribution: OFM_ATTR }),
+  "Simple (classic)": L.layerGroup([
     L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: ESRI_ATTR }),
     L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 })
   ]),
