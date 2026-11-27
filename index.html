@@ -38,7 +38,7 @@
 <div id="map"></div>
 <div class="panel">
   <h1>Routes Walked / Mountains Hiked</h1>
-  <label><input type="checkbox" data-kind="walk" checked><span class="swatch" style="background:#2a4ea1"></span>Walks <span data-count="walk"></span></label>
+  <label><input type="checkbox" data-kind="walk" checked><span class="swatch" style="background:linear-gradient(90deg,#2a4ea1 50%,#6f8fdb 50%)"></span>Walks <span data-count="walk"></span></label>
   <label><input type="checkbox" data-kind="hike" checked><span class="swatch" style="background:#cc1b15"></span>Hikes <span data-count="hike"></span></label>
   <div class="totals" id="totals"></div>
   <div class="msg" id="msg"></div>
@@ -46,21 +46,20 @@
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script>
+// Walks alternate between two blues so neighbouring sections stand apart; hikes are red.
 const COLOURS = { walk: "#2a4ea1", hike: "#cc1b15" };
+const SHADES = { light: "#6f8fdb", dark: "#2a4ea1" };
+const loaded = [];
 
 // Default view (Chubu) until routes are loaded.
 const map = L.map("map", { zoomControl: true }).setView([35.4, 137.3], 8);
 
 const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-const CARTO_ATTR = OSM_ATTR + ' &copy; <a href="https://carto.com/attributions">CARTO</a>';
 const GSI_ATTR = '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>';
-const carto = style => L.tileLayer(`https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png`, { maxZoom: 20, subdomains: "abcd", attribution: CARTO_ATTR });
 const gsi = (name, ext, maxZoom) => L.tileLayer(`https://cyberjapandata.gsi.go.jp/xyz/${name}/{z}/{x}/{y}.${ext}`, { maxZoom, attribution: GSI_ATTR });
 
 const baseMaps = {
   "Street": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: OSM_ATTR }),
-  "Light": carto("light_all"),
-  "Colourful": carto("rastertiles/voyager"),
   "Topographic": L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
     maxZoom: 17,
     attribution: 'Map data ' + OSM_ATTR + ', SRTM | Style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
@@ -180,8 +179,33 @@ async function loadWalk(file, extra) {
   layer.on("mouseout", () => line.setStyle({ weight: 4, opacity: 0.85 }));
   layer.addTo(groups[w.type]);
 
+  const ends = g.segments.flatMap(s => [s[0], s[s.length - 1]]).map(p => L.latLng(p.lat, p.lon));
+  loaded.push({ w, line, extra, ends });
+
   stats[w.type].n++;
   stats[w.type].km += w.km;
+}
+
+// Colour the walks: an explicit "colour" or "shade" in walks.json wins; otherwise a walk
+// takes the shade its touching neighbours use least, so joined-up sections alternate.
+function colourWalks() {
+  const walks = loaded.filter(x => x.w.type === "walk");
+  for (const x of walks) {
+    if (x.extra.colour) x.colour = x.extra.colour;
+    else if (SHADES[x.extra.shade]) { x.shade = x.extra.shade; x.colour = SHADES[x.shade]; }
+  }
+  const touching = (a, b) => a.ends.some(p => b.ends.some(q => p.distanceTo(q) < 1000));
+  const auto = walks.filter(x => !x.colour).sort((a, b) => (a.w.date || "").localeCompare(b.w.date || "") || a.w.title.localeCompare(b.w.title));
+  let toggle = "dark";
+  for (const x of auto) {
+    const near = walks.filter(y => y !== x && y.shade && touching(x, y));
+    const lights = near.filter(y => y.shade === "light").length;
+    const darks = near.length - lights;
+    if (near.length) x.shade = lights < darks ? "light" : (darks < lights ? "dark" : (near[near.length - 1].shade === "light" ? "dark" : "light"));
+    else { x.shade = toggle; toggle = toggle === "dark" ? "light" : "dark"; }
+    x.colour = SHADES[x.shade];
+  }
+  for (const x of walks) x.line.setStyle({ color: x.colour });
 }
 
 function updatePanel() {
@@ -207,6 +231,7 @@ document.querySelectorAll("[data-kind]").forEach(cb => cb.addEventListener("chan
   failed.forEach(r => console.warn(r.reason));
   if (failed.length) msg.textContent = `${failed.length} file(s) couldn't be read.`;
 
+  colourWalks();
   updatePanel();
   const all = L.featureGroup([groups.walk, groups.hike]);
   if (all.getBounds().isValid()) map.fitBounds(all.getBounds(), { padding: [20, 20] });

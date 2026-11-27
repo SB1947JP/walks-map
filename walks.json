@@ -3,22 +3,26 @@
     "title": "Nakasendō/Kiso-ji:Niekawa to Yabuhara",
     "type": "walk",
     "description": "Walking from Niekawa to Yabuhara.",
-    "url": "https://seanbreslin.jp/2021/03/08/walking-the-nakasendo-kiso-ji-niekawa-to-yabuhara/"
+    "url": "https://seanbreslin.jp/2021/03/08/walking-the-nakasendo-kiso-ji-niekawa-to-yabuhara/",
+    "shade": "light"
   },
   "nakasendo-kiso-ji-yabuhara-to-kiso-fukushima.gpx": {
     "title": "Nakasendō/Kiso-ji: Yabuhara to Kiso Fukushima",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2021/04/13/nakasendo-kiso-ji-yabuhara-to-kiso-fukushima/"
+    "url": "https://seanbreslin.jp/2021/04/13/nakasendo-kiso-ji-yabuhara-to-kiso-fukushima/",
+    "shade": "dark"
   },
   "nakasendo-kiso-ji-agematsu-to-okuwa.gpx": {
     "title": "Nakasendō/Kiso-ji: Agematsu to Okuwa",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2021/06/02/nakasendo-kiso-ji-agematsu-to-suhara/"
+    "url": "https://seanbreslin.jp/2021/06/02/nakasendo-kiso-ji-agematsu-to-suhara/",
+    "shade": "dark"
   },
   "nakasendo-kiso-ji-suhara-to-nagiso.gpx": {
     "title": "Nakasendō/Kiso-ji: Suhara to Nagiso",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2021/10/19/nakasendo-kiso-ji-walking-suhara-to-nagiso/"
+    "url": "https://seanbreslin.jp/2021/10/19/nakasendo-kiso-ji-walking-suhara-to-nagiso/",
+    "shade": "light"
   },
   "mt-hijiri.gpx": {
     "title": "Mt. Hijiri",
@@ -45,7 +49,8 @@
   "ise-ji-takihara-to-kii-nagashima.gpx": {
     "title": "Ise-ji:Takihara to Kii Nagashima",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2020/10/17/walking-the-ise-ji-trail/"
+    "url": "https://seanbreslin.jp/2020/10/17/walking-the-ise-ji-trail/",
+    "shade": "light"
   },
   "kumano-kodo-magose-pass.gpx": {
     "title": "Kumano Kodo: Magose Pass",
@@ -71,17 +76,20 @@
   "tokaido-kameyama-to-seki.gpx": {
     "title": "Tōkaidō: Kameyama to Seki",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2021/02/21/tokaido-walking-kameyama-to-seki/"
+    "url": "https://seanbreslin.jp/2021/02/21/tokaido-walking-kameyama-to-seki/",
+    "shade": "light"
   },
   "tokaido-arimatsu-to-atsuta-shrine.gpx": {
     "title": "Tōkaidō: Arimatsu to Atsuta Shrine",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2021/02/04/tokaido-walking-arimatsu-to-atsuta-shrine/"
+    "url": "https://seanbreslin.jp/2021/02/04/tokaido-walking-arimatsu-to-atsuta-shrine/",
+    "shade": "light"
   },
   "tokaido-kuwana.gpx": {
     "title": "Tōkaidō: Kuwana",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2021/02/12/tokaido-walking-in-kuwana/"
+    "url": "https://seanbreslin.jp/2021/02/12/tokaido-walking-in-kuwana/",
+    "shade": "dark"
   },
   "mt-eboshidake.gpx": {
     "title": "Mt Eboshidake",
@@ -116,23 +124,27 @@
   "nakasendo-kiso-ji-nagiso-to-nakatsugawa.gpx": {
     "title": "Nakasendō/Kiso-ji: Nagiso to Nakatsugawa",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2021/11/29/nakasendo-kiso-ji-nagiso-to-nakatsugawa/"
+    "url": "https://seanbreslin.jp/2021/11/29/nakasendo-kiso-ji-nagiso-to-nakatsugawa/",
+    "shade": "dark"
   },
   "nakasendo-nakatsugawa-to-takenami.gpx": {
     "title": "Nakasendo -Nakatsugawa to Takenami",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2021/12/24/nakasendo-walking-nakatsugawa-to-takenami/"
+    "url": "https://seanbreslin.jp/2021/12/24/nakasendo-walking-nakatsugawa-to-takenami/",
+    "shade": "light"
   },
   "tokaido-toyohashi-to-meiden-nagasawa.gpx": {
     "title": "Tokaido - Toyohashi to Meiden Nagasawa",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2022/03/15/tokaido-walking-west-from-toyohashi/"
+    "url": "https://seanbreslin.jp/2022/03/15/tokaido-walking-west-from-toyohashi/",
+    "shade": "light"
   },
   "nakasendo-takenami-mitake.gpx": {
     "title": "Nakasendo - Takenami - Mitake",
     "type": "walk",
     "description": "Walking the Nakasendo. Takenami to Mitake.",
-    "url": "https://seanbreslin.jp/2022/05/13/nakasendo-walking-takenami-to-mitake/"
+    "url": "https://seanbreslin.jp/2022/05/13/nakasendo-walking-takenami-to-mitake/",
+    "shade": "dark"
   },
   "ryugadake.gpx": {
     "title": "Ryugadake",
@@ -154,17 +166,20 @@
   "utozaka-nihonrain-imawatari.gpx": {
     "title": "Utozaka - Nihonrain-Imawatari",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2023/02/14/walking-the-nakasendo-utozaka-to-nihonrain-imawatari/"
+    "url": "https://seanbreslin.jp/2023/02/14/walking-the-nakasendo-utozaka-to-nihonrain-imawatari/",
+    "shade": "light"
   },
   "nihonrain-imawatari-unuma.gpx": {
     "title": "Nihonrain Imawatari - Unuma",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2023/03/10/nakasendo-nihonrain-imawatari-to-unuma/"
+    "url": "https://seanbreslin.jp/2023/03/10/nakasendo-nihonrain-imawatari-to-unuma/",
+    "shade": "dark"
   },
   "kiso-uwa-kaido-full-route.gpx": {
     "title": "Kiso/Uwa Kaido Full Route",
     "type": "walk",
-    "description": "Walking one of the routes connecting the Nakasendo and Tokaido. Blog post coming sometime in 2025."
+    "description": "Walking one of the routes connecting the Nakasendo and Tokaido. Blog post coming sometime in 2025.",
+    "shade": "dark"
   },
   "meiden-nagasawa-to-okazaki.gpx": {
     "title": "Meiden Nagasawa to Okazaki",
@@ -174,24 +189,28 @@
   "nakasendo-kiso-ji-shiojiri-station-to-niekawa.gpx": {
     "title": "Nakasendō/Kiso-ji:Shiojiri Station to Niekawa",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2020/12/17/walking-the-kiso-ji/"
+    "url": "https://seanbreslin.jp/2020/12/17/walking-the-kiso-ji/",
+    "shade": "dark"
   },
   "nakasendo-kiso-ji-kiso-fukushima-to-agematsu.gpx": {
     "title": "Nakasendō/Kiso-ji: Kiso Fukushima to Agematsu",
     "type": "walk",
-    "url": "https://seanbreslin.jp/2020/11/27/nakasendo-kiso-fukushima-to-agematsu/"
+    "url": "https://seanbreslin.jp/2020/11/27/nakasendo-kiso-fukushima-to-agematsu/",
+    "shade": "light"
   },
   "himakajima.gpx": {
     "title": "Himakajima",
     "type": "walk",
     "description": "A Walk Around Himakajima",
-    "url": "https://seanbreslin.jp/2022/10/10/himakajima-2/"
+    "url": "https://seanbreslin.jp/2022/10/10/himakajima-2/",
+    "shade": "light"
   },
   "horikawa-walk.gpx": {
     "title": "Horikawa Walk",
     "type": "walk",
     "description": "Walking the Horikawa from Nagoya Port to Shōnai River.",
-    "url": "https://seanbreslin.jp/2025/12/29/walking-the-horikawa-through-nagoya-ocean-to-source/"
+    "url": "https://seanbreslin.jp/2025/12/29/walking-the-horikawa-through-nagoya-ocean-to-source/",
+    "colour": "#b63681"
   },
   "nakasendo-unuma-to-gifu.gpx": {
     "title": "Nakasendo: Unuma to Gifu",
