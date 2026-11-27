@@ -30,6 +30,8 @@ Everything is optional. Anything you leave out is taken from the GPX file. Walks
 
 Each entry needs a comma after its closing `}` except the last one.
 
+Walks alternate between a light and a dark blue so neighbouring sections stand apart. The map picks the shade automatically. To set it yourself, add `"shade": "light"` or `"shade": "dark"`, or `"colour": "#b63681"` for any colour you like.
+
 ## Embedding on WordPress
 
 Add a **Custom HTML** block:
