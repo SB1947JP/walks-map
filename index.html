@@ -27,6 +27,8 @@
   .leaflet-control-layers-toggle::after { content: "Map style ▾"; }
   .leaflet-control-layers-expanded { padding: 8px 10px; font-size: 13px; }
   .leaflet-control-layers-base label { margin: 3px 0; }
+  /* Railways in grey so only the walks and hikes are in colour. */
+  .rail-tiles { filter: grayscale(1) brightness(0.55); }
   .leaflet-popup-content { margin: 10px 12px; }
   .pop h2 { font-size: 15px; margin: 0 0 4px; }
   .pop .meta { color: #666; font-size: 12px; margin-bottom: 4px; }
@@ -85,7 +87,7 @@ map.on("baselayerchange", e => { try { localStorage.setItem("walks-map-style-v2"
 // Railways and stations as a see-through layer that works on top of any map style.
 const overlays = {
   "Railways & stations": L.tileLayer("https://{s}.tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png", {
-    maxZoom: 19, subdomains: "abc", opacity: 0.8,
+    maxZoom: 19, subdomains: "abc", opacity: 0.7, className: "rail-tiles",
     attribution: 'Railways &copy; <a href="https://www.openrailwaymap.org/">OpenRailwayMap</a> (CC-BY-SA)'
   })
 };
