@@ -71,10 +71,15 @@ for e in E:
     a, b, km, road = e[0], e[1], e[2], e[3]
     geom = e[4] if len(e) > 4 else None
     sea = len(e) > 5 and bool(e[5])
-    if isinstance(geom, list) and len(geom) == 3:
+    # Same rule as chizutodesign's map: a section either lists its own coordinates,
+    # or points into a road line as [line, from, to].
+    if isinstance(geom, list) and geom and isinstance(geom[0], list):
+        coords = geom
+        kind = "sea" if sea else "road"
+    elif isinstance(geom, list) and len(geom) == 3:
         li, i0, i1 = geom
         coords = RL[li][min(i0, i1): max(i0, i1) + 1]
-        kind = "road"
+        kind = "sea" if sea else "road"
     else:
         coords = [[N[a][4], N[a][5]], [N[b][4], N[b][5]]]
         kind = "sea" if sea else "gap"
