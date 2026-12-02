@@ -318,8 +318,10 @@ function updatePanel() {
 }
 
 (async function init() {
-  const files = (await getJSON("gpx/index.json", null)) || [];
-  const extras = await getJSON(CFG.metaFile, {});
+  // A changing query string skips the 10-minute cache, so newly added routes and links show at once.
+  const fresh = "?t=" + Date.now();
+  const files = (await getJSON("gpx/index.json" + fresh, null)) || [];
+  const extras = await getJSON(CFG.metaFile + fresh, {});
   const msg = document.getElementById("msg");
   const pins = Object.entries(extras).filter(([k, v]) => !files.includes(k) && isFinite(v.lat) && isFinite(v.lon));
   if (!files.length && !pins.length) { msg.textContent = "No routes added yet."; return; }
