@@ -199,7 +199,8 @@ function popupHTML(w) {
   if (w.km) bits.push(w.km.toFixed(1) + " km");
   if (w.gain) bits.push("↑ " + w.gain + " m");
   return `<div class="pop">
-    ${w.url || w.image ? '<div class="pop-img"></div>' : ""}
+    ${w._img ? `<div class="pop-img">${w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">` : ""}<img src="${esc(w._img)}" alt="">${w.url ? "</a>" : ""}</div>`
+      : (w._img === undefined && (w.url || w.image) ? '<div class="pop-img"></div>' : "")}
     <h2>${esc(w.title)}</h2>
     <div class="meta">${esc(bits.join(" · "))}</div>
     ${w.description ? `<p>${esc(w.description)}</p>` : ""}
@@ -227,20 +228,17 @@ function featuredImage(url) {
   imgCache.set(url, job);
   return job;
 }
+// The image goes into the popup's own content (w._img), so it survives the popup redrawing itself.
+// w._img: undefined = not looked up yet, null = none, string = image address.
 async function fillImage(popup, w) {
-  const box = popup.getElement()?.querySelector(".pop-img");
-  if (!box || box.dataset.done) return;
-  box.dataset.done = "1";
+  if (w._img !== undefined || w._loading) return;
+  w._loading = true;
   const src = w.image || (w.url ? await featuredImage(w.url) : null);
-  const drop = () => { box.remove(); popup.update(); };
-  if (!src) return drop();
-  const img = new Image();
-  img.alt = "";
-  img.onload = () => popup.update();
-  img.onerror = drop;
-  img.src = src;
-  if (w.url) { const a = document.createElement("a"); a.href = w.url; a.target = "_blank"; a.rel = "noopener"; a.appendChild(img); box.appendChild(a); }
-  else box.appendChild(img);
+  w._loading = false;
+  w._img = src || null;
+  popup.setContent(popupHTML(w));
+  const img = popup.getElement()?.querySelector(".pop-img img");
+  if (img) img.addEventListener("error", () => { w._img = null; popup.setContent(popupHTML(w)); }, { once: true });
 }
 const withImage = (layer, w) => layer.bindPopup(popupHTML(w), POPUP_OPTS).on("popupopen", e => fillImage(e.popup, w));
 
