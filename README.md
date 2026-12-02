@@ -32,6 +32,13 @@ Each entry needs a comma after its closing `}` except the last one.
 
 Walks alternate between a light and a dark blue so neighbouring sections stand apart. The map picks the shade automatically. To set it yourself, add `"shade": "light"` or `"shade": "dark"`, or `"colour": "#b63681"` for any colour you like.
 
+## Edo highways layer
+
+Under **Map style**, "Edo highways (江戸街道)" shows Edo-period roads and post towns, adapted from
+chizutodesign's [Edo-Era Journey Planner](https://maps.chizutodesign.com/edo-routing/) (CC BY-SA 4.0),
+which is built on ROIS-DS CODH datasets (CC BY 4.0). The data is in `edo/`; see `edo/LICENSE.md`.
+The credit appears in the map's corner whenever the layer is on.
+
 ## Embedding on WordPress
 
 Add a **Custom HTML** block:

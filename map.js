@@ -6,6 +6,7 @@
 // Data paths are relative to the page, so each map keeps its own gpx/ folder and JSON file.
 (function () {
 const CFG = window.MAP_CONFIG;
+const BASE = document.currentScript.src; // shared files (like edo/) are found next to map.js
 const KINDS = Object.fromEntries(CFG.kinds.map(k => [k.id, k]));
 const loaded = [];
 
@@ -51,11 +52,65 @@ const overlays = {
     attribution: 'Railways &copy; <a href="https://www.openrailwaymap.org/">OpenRailwayMap</a> (CC-BY-SA)'
   })
 };
+// Edo-period highways and post towns, adapted from chizutodesign's Edo-Era Journey Planner.
+// Drawn in its own pane underneath the routes, and only downloaded when switched on.
+const EDO_NAME = "Edo highways (江戸街道)";
+const EDO_ATTR = 'Edo highways: <a href="https://maps.chizutodesign.com/edo-routing/" target="_blank">chizutodesign</a> ' +
+  '(<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>), from 『江戸主要街道データセット』『江戸宿場データセット』 ' +
+  '(<a href="https://codh.rois.ac.jp/historical-gis/edo-road/" target="_blank">ROIS-DS CODH</a>, CC BY 4.0)';
+map.createPane("edo").style.zIndex = 350;
+const edoRenderer = L.canvas({ pane: "edo", padding: 0.5 });
+const edoMinor = L.layerGroup();
+const edo = L.layerGroup();
+overlays[EDO_NAME] = edo;
+let edoLoaded = false;
+const shortName = s => String(s || "").replace(/-(j[oō]ka|shuku|juku|j[oō]seki|j[oō]shi|machi)$/i, "");
+async function loadEdo() {
+  if (edoLoaded) return;
+  edoLoaded = true;
+  try {
+    const [roads, stations] = await Promise.all(["edo/roads.geojson", "edo/stations.geojson"].map(f => fetch(new URL(f, BASE)).then(r => r.json())));
+    L.geoJSON(roads, {
+      renderer: edoRenderer, interactive: false,
+      style: f => f.properties.kind === "road"
+        ? { color: "#5b7392", weight: 3, opacity: 0.9 }
+        : { color: "#5b7392", weight: 2, opacity: 0.9, dashArray: "4 6" }
+    }).addTo(edo);
+    for (const f of stations.features) {
+      const p = f.properties, [lon, lat] = f.geometry.coordinates;
+      const m = L.circleMarker([lat, lon], {
+        pane: "edo", renderer: edoRenderer, radius: p.major ? 5 : 3,
+        color: "#1c3a5e", weight: p.major ? 2 : 1.4, fillColor: "#fff", fillOpacity: 1
+      });
+      if (p.major) m.bindTooltip(`${esc(shortName(p.romaji) || p.name)} <span lang="ja">${esc(p.name)}</span>`, { permanent: true, direction: "right", offset: [6, 0], className: "edo-label" }).addTo(edo);
+      else m.bindTooltip(`${esc(p.romaji)} <span lang="ja">${esc(p.name)}</span>`, { direction: "top", offset: [0, -4] }).addTo(edoMinor);
+    }
+    edoZoom();
+  } catch (err) { edoLoaded = false; console.warn("Edo layer failed to load", err); }
+}
+// Major-town labels from zoom 7, small post towns from zoom 9, so the overview stays clean.
+function edoZoom() {
+  const z = map.getZoom();
+  map.getContainer().classList.toggle("hide-edo-labels", z < 7);
+  if (map.hasLayer(edo) && z >= 9) edoMinor.addTo(map); else map.removeLayer(edoMinor);
+}
+map.on("zoomend", edoZoom);
+
+const overlayKey = name => name === EDO_NAME ? "walks-map-edo" : "walks-map-rail";
+map.on("overlayadd", e => {
+  store.set(overlayKey(e.name), "1");
+  if (e.name === EDO_NAME) { map.attributionControl.addAttribution(EDO_ATTR); loadEdo().then(edoZoom); }
+});
+map.on("overlayremove", e => {
+  store.set(overlayKey(e.name), "0");
+  if (e.name === EDO_NAME) { map.attributionControl.removeAttribution(EDO_ATTR); map.removeLayer(edoMinor); }
+});
 if (store.get("walks-map-rail") === "1") overlays["Railways & stations"].addTo(map);
-map.on("overlayadd overlayremove", e => store.set("walks-map-rail", e.type === "overlayadd" ? "1" : "0"));
 
 L.control.layers(baseMaps, overlays, { position: "topright" }).addTo(map);
 L.control.scale({ imperial: false }).addTo(map);
+// Switch the Edo layer back on for visitors who left it on (after the control exists, so the tick box matches).
+if (store.get("walks-map-edo") === "1") edo.addTo(map);
 
 // Corner box: title, a tick box per kind, totals.
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

@@ -21,6 +21,14 @@ body { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hi
 .leaflet-control-layers-base label { margin: 3px 0; }
 /* Railways in grey so only the routes are in colour. */
 .rail-tiles { filter: grayscale(1) brightness(0.55); }
+/* Edo highways: town labels as plain text with a white halo, like chizutodesign's map. */
+.leaflet-tooltip.edo-label {
+  background: transparent; border: 0; box-shadow: none; padding: 0;
+  color: #1c3a5e; font-size: 11px; font-weight: 600;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff;
+}
+.leaflet-tooltip.edo-label::before { display: none; }
+.hide-edo-labels .edo-label { display: none; }
 .leaflet-popup-content { margin: 10px 12px; }
 .pop h2 { font-size: 15px; margin: 0 0 4px; }
 .pop .meta { color: #666; font-size: 12px; margin-bottom: 4px; }
