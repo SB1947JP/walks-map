@@ -199,6 +199,7 @@ function popupHTML(w) {
   if (w.km) bits.push(w.km.toFixed(1) + " km");
   if (w.gain) bits.push("↑ " + w.gain + " m");
   return `<div class="pop">
+    ${w.url || w.image ? '<div class="pop-img"></div>' : ""}
     <h2>${esc(w.title)}</h2>
     <div class="meta">${esc(bits.join(" · "))}</div>
     ${w.description ? `<p>${esc(w.description)}</p>` : ""}
@@ -206,7 +207,44 @@ function popupHTML(w) {
   </div>`;
 }
 
-const resolveKind = (...c) => { for (const x of c) { const k = String(x || "").toLowerCase(); if (KINDS[k]) return k; } return CFG.default; };
+// The post's featured image, fetched from WordPress when a popup first opens (cached after that).
+// An "image" in the JSON file overrides it. No post or no image: the popup just shows text.
+const POPUP_OPTS = { minWidth: 260, maxWidth: 280 };
+const imgCache = new Map();
+function featuredImage(url) {
+  if (imgCache.has(url)) return imgCache.get(url);
+  const job = (async () => {
+    try {
+      const u = new URL(url);
+      const slug = decodeURIComponent(u.pathname.split("/").filter(Boolean).pop() || "");
+      if (!slug) return null;
+      const r = await fetch(`https://public-api.wordpress.com/wp/v2/sites/${u.hostname}/posts?slug=${encodeURIComponent(slug)}&_fields=jetpack_featured_media_url`);
+      if (!r.ok) return null;
+      const src = (await r.json())[0]?.jetpack_featured_media_url;
+      return src ? src.split("?")[0] + "?w=640&ssl=1" : null;
+    } catch (e) { return null; }
+  })();
+  imgCache.set(url, job);
+  return job;
+}
+async function fillImage(popup, w) {
+  const box = popup.getElement()?.querySelector(".pop-img");
+  if (!box || box.dataset.done) return;
+  box.dataset.done = "1";
+  const src = w.image || (w.url ? await featuredImage(w.url) : null);
+  const drop = () => { box.remove(); popup.update(); };
+  if (!src) return drop();
+  const img = new Image();
+  img.alt = "";
+  img.onload = () => popup.update();
+  img.onerror = drop;
+  img.src = src;
+  if (w.url) { const a = document.createElement("a"); a.href = w.url; a.target = "_blank"; a.rel = "noopener"; a.appendChild(img); box.appendChild(a); }
+  else box.appendChild(img);
+}
+const withImage = (layer, w) => layer.bindPopup(popupHTML(w), POPUP_OPTS).on("popupopen", e => fillImage(e.popup, w));
+
+const resolveKind =(...c) => { for (const x of c) { const k = String(x || "").toLowerCase(); if (KINDS[k]) return k; } return CFG.default; };
 
 async function loadTrack(file, extra) {
   const r = await fetch("gpx/" + encodeURIComponent(file));
@@ -220,6 +258,7 @@ async function loadTrack(file, extra) {
     url: extra.url ?? g.url,
     date: extra.date || g.date,
     region: extra.region,
+    image: extra.image,
     type: resolveKind(extra.type, g.type),
     km: g.segments.reduce((a, s) => a + distanceKm(s), 0),
     gain: (() => { const v = g.segments.map(gainM).filter(x => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) : null; })()
@@ -230,7 +269,7 @@ async function loadTrack(file, extra) {
   const line = L.polyline(coords, { color: colour, weight: 4, opacity: 0.85 });
   // Wider invisible line underneath so routes are easy to tap on a phone.
   const hit = L.polyline(coords, { color: colour, weight: 16, opacity: 0 });
-  const layer = L.featureGroup([hit, line]).bindPopup(popupHTML(w));
+  const layer = withImage(L.featureGroup([hit, line]), w);
   layer.on("mouseover", () => line.setStyle({ weight: 7, opacity: 1 }));
   layer.on("mouseout", () => line.setStyle({ weight: 4, opacity: 0.85 }));
   layer.addTo(groups[w.type]);
@@ -243,10 +282,9 @@ async function loadTrack(file, extra) {
 
 // A route with no GPX file yet: a pin at its lat/lon.
 function addPin(key, extra) {
-  const w = { title: extra.title || key, description: extra.description, url: extra.url, date: extra.date, region: extra.region, type: resolveKind(extra.type) };
+  const w = { title: extra.title || key, description: extra.description, url: extra.url, date: extra.date, region: extra.region, image: extra.image, type: resolveKind(extra.type) };
   const colour = extra.colour || KINDS[w.type].colour;
-  L.circleMarker([extra.lat, extra.lon], { radius: 7, color: "#fff", weight: 2, fillColor: colour, fillOpacity: 0.95 })
-    .bindPopup(popupHTML(w))
+  withImage(L.circleMarker([extra.lat, extra.lon], { radius: 7, color: "#fff", weight: 2, fillColor: colour, fillOpacity: 0.95 }), w)
     .addTo(groups[w.type]);
   stats[w.type].n++;
 }

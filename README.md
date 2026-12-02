@@ -28,6 +28,8 @@ Everything is optional. Anything you leave out is taken from the GPX file. Walks
 }
 ```
 
+Clicking a route shows the blog post's featured image, fetched from WordPress automatically. To use a different picture, add `"image": "https://…"`.
+
 Each entry needs a comma after its closing `}` except the last one.
 
 Walks alternate between a light and a dark green so neighbouring sections stand apart. The map picks the shade automatically. To set it yourself, add `"shade": "light"` or `"shade": "dark"`, or `"colour": "#b63681"` for any colour you like.

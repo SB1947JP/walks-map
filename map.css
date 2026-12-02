@@ -30,6 +30,9 @@ body { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hi
 .leaflet-tooltip.edo-label::before { display: none; }
 .hide-edo-labels .edo-label { display: none; }
 .leaflet-popup-content { margin: 10px 12px; }
+/* Featured image across the top of the popup, edge to edge. */
+.pop-img { margin: -10px -12px 8px; aspect-ratio: 3 / 2; background: #eee; border-radius: 12px 12px 0 0; overflow: hidden; }
+.pop-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pop h2 { font-size: 15px; margin: 0 0 4px; }
 .pop .meta { color: #666; font-size: 12px; margin-bottom: 4px; }
 .pop p { margin: 4px 0; }
