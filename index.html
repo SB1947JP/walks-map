@@ -6,7 +6,7 @@
 <title>Routes Walked / Mountains Hiked</title>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
-<link rel="stylesheet" href="map.css?v=2026-12-02">
+<link rel="stylesheet" href="map.css?v=2026-12-02b">
 </head>
 <body>
 <div id="map"></div>
@@ -19,12 +19,12 @@ window.MAP_CONFIG = {
   metaFile: "walks.json",
   default: "walk",
   kinds: [
-    // Walks alternate between two blues so neighbouring sections stand apart.
-    { id: "walk", label: "Walks", colour: "#2a4ea1", shades: { light: "#6f8fdb", dark: "#2a4ea1" } },
+    // Walks alternate between two greens so neighbouring sections stand apart (the Edo roads are slate blue).
+    { id: "walk", label: "Walks", colour: "#1b7837", shades: { light: "#74c476", dark: "#1b7837" } },
     { id: "hike", label: "Hikes", colour: "#cc1b15" }
   ]
 };
 </script>
-<script src="map.js?v=2026-12-02"></script>
+<script src="map.js?v=2026-12-02b"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ A map of my walks and hikes, built from GPX files. Hosted on GitHub Pages and em
 
 ## walks.json
 
-Everything is optional. Anything you leave out is taken from the GPX file. Walks are blue, hikes are red. If no type is given, it counts as a walk.
+Everything is optional. Anything you leave out is taken from the GPX file. Walks are green, hikes are red. If no type is given, it counts as a walk.
 
 ```json
 {
@@ -30,7 +30,7 @@ Everything is optional. Anything you leave out is taken from the GPX file. Walks
 
 Each entry needs a comma after its closing `}` except the last one.
 
-Walks alternate between a light and a dark blue so neighbouring sections stand apart. The map picks the shade automatically. To set it yourself, add `"shade": "light"` or `"shade": "dark"`, or `"colour": "#b63681"` for any colour you like.
+Walks alternate between a light and a dark green so neighbouring sections stand apart. The map picks the shade automatically. To set it yourself, add `"shade": "light"` or `"shade": "dark"`, or `"colour": "#b63681"` for any colour you like.
 
 ## Edo highways layer
 
