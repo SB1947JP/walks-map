@@ -5,24 +5,48 @@ datasets (CC BY 4.0). Writes edo/roads.geojson and edo/stations.geojson.
 """
 import json
 import re
+import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 URL = "https://maps.chizutodesign.com/edo-routing/"
-html = urllib.request.urlopen(
-    urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (walks-map import)"}), timeout=120
-).read().decode("utf-8")
+# Identify the importer honestly; if the site turns automated requests away, we stop.
+UA = "walks-map Edo import (+https://github.com/SB1947JP/walks-map)"
+
+
+def fail(msg):
+    # ::error:: lines show as public annotations on the run page.
+    print(f"::error::{msg}")
+    sys.exit(1)
+
+
+def fetch():
+    try:
+        req = urllib.request.Request(URL, headers={"User-Agent": UA})
+        return urllib.request.urlopen(req, timeout=120).read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        fail(f"Download refused: HTTP {e.code} {e.reason}")
+    except Exception as e:
+        fail(f"Download failed: {e}")
+
+
+html = fetch()
+print(f"downloaded {len(html)} characters")
 
 
 def grab(name):
     m = re.search(r"\bconst " + name + r"\s*=", html)
     if not m:
-        raise SystemExit(f"Could not find const {name}")
+        fail(f"Could not find const {name} in page ({len(html)} chars)")
     start = m.end()
     end = html.find("\nconst ", start)
     end2 = html.find("</script>", start)
     end = min(e for e in (end, end2) if e != -1)
-    return json.loads(html[start:end].strip().rstrip(";"))
+    try:
+        return json.loads(html[start:end].strip().rstrip(";"))
+    except Exception as e:
+        fail(f"Could not parse {name}: {e}; ends with {html[end - 80:end]!r}")
 
 
 RL, N, E = grab("RL"), grab("N"), grab("E")
