@@ -112,15 +112,21 @@ L.control.scale({ imperial: false }).addTo(map);
 // Switch the Edo layer back on for visitors who left it on (after the control exists, so the tick box matches).
 if (store.get("walks-map-edo") === "1") edo.addTo(map);
 
-// Corner box: title, a tick box per kind, totals.
+// Corner box: title, a tick box per kind, totals. On narrow screens it folds away behind a "Key" button.
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const panel = document.createElement("div");
 panel.className = "panel";
-panel.innerHTML = `<h1>${esc(CFG.title)}</h1>` + CFG.kinds.map(k => {
+panel.innerHTML = `<button type="button" class="panel-toggle" aria-expanded="false" aria-controls="panel-body">Key</button>` +
+  `<div class="panel-body" id="panel-body"><h1>${esc(CFG.title)}</h1>` + CFG.kinds.map(k => {
   const bg = k.shades ? `linear-gradient(90deg,${k.shades.dark} 50%,${k.shades.light} 50%)` : k.colour;
   return `<label><input type="checkbox" data-kind="${k.id}" checked><span class="swatch" style="background:${bg}"></span>${esc(k.label)} <span data-count="${k.id}"></span></label>`;
-}).join("") + `<div class="totals" id="totals"></div><div class="msg" id="msg"></div>`;
+}).join("") + `<div class="totals" id="totals"></div></div><div class="msg" id="msg"></div>`;
 document.body.appendChild(panel);
+
+const toggle = panel.querySelector(".panel-toggle");
+const openPanel = open => { panel.classList.toggle("open", open); toggle.setAttribute("aria-expanded", open); };
+toggle.addEventListener("click", () => openPanel(!panel.classList.contains("open")));
+map.on("click", () => openPanel(false)); // tapping the map closes it again
 
 const groups = {}, stats = {};
 for (const k of CFG.kinds) { groups[k.id] = L.featureGroup().addTo(map); stats[k.id] = { n: 0, km: 0 }; }
