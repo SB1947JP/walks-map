@@ -11,6 +11,23 @@ body { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hi
 .swatch { display: inline-block; width: 18px; height: 4px; border-radius: 2px; }
 .panel .totals { margin-top: 6px; color: #666; font-size: 12px; }
 .panel .msg { margin-top: 6px; color: #a33; font-size: 12px; }
+/* Narrow screens (a phone held upright): only a small "Key" button until it's tapped. */
+.panel-toggle { display: none; }
+@media (max-width: 480px) {
+  /* Sits above the two-line map credits. Reversed, so the button stays put and the key opens above it. */
+  .panel { display: flex; flex-direction: column-reverse; left: auto; right: 10px; bottom: 44px; padding: 0; font-size: 13px; }
+  .panel-toggle {
+    display: block; padding: 8px 12px; border: 0; background: none; text-align: right;
+    font: inherit; font-weight: 600; color: #222; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .panel-toggle::after { content: " ▴"; }
+  .panel.open .panel-toggle::after { content: " ▾"; }
+  .panel-body { display: none; padding: 8px 12px 0; }
+  .panel.open .panel-body { display: block; }
+  .panel h1 { display: none; } /* no room, and the page around the map already says what it is */
+  .panel .msg { margin: 0; padding: 8px 12px 0; }
+  .panel .msg:empty { display: none; }
+}
 /* Show the style switcher as a labelled button instead of a bare icon. */
 .leaflet-control-layers-toggle {
   width: auto !important; height: auto !important; background: #fff !important;
